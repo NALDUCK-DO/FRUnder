@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>프랑스어학의 이해 기말고사 — 3분 이해 강의 영상</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    word-break: keep-all;
+  }
+  .player-shell {
+    width: 100%;
+    max-width: 980px;
+    background: #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    border: 1px solid #334155;
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #0f172a;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    color: #94a3b8;
+  }
+  .top-bar strong { color: #38bdf8; font-size: 14px; }
+  .scene-counter {
+    background: #1e293b;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #e2e8f0;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* Video Stage (16:9 feel) */
+  .stage {
+    position: relative;
+    min-height: 450px;
+    padding: 28px 34px 86px 34px;
+    background: radial-gradient(circle at top right, #1e3a5f 0%, #0f172a 65%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .scene-badge {
+    display: inline-block;
+    align-self: flex-start;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    animation: fadeUp 0.4s ease;
+  }
+  .scene-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 18px;
+    line-height: 1.3;
+    animation: fadeUp 0.5s ease;
+  }
+  .scene-body {
+    animation: fadeUp 0.6s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Visual Components */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .card {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .card.blue { border-color: #38bdf8; background: rgba(14, 165, 233, 0.12); }
+  .card.green { border-color: #34d399; background: rgba(16, 185, 129, 0.13); }
+  .card.amber { border-color: #fbbf24; background: rgba(245, 158, 11, 0.12); }
+  .card.rose { border-color: #fb7185; background: rgba(244, 63, 94, 0.12); }
+  .card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #f8fafc;
+  }
+  .card p, .card li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+  .card ul { padding-left: 18px; }
+  .big-pill {
+    display: inline-block;
+    background: #0284c7;
+    color: #fff;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin: 4px 4px 4px 0;
+  }
+  .big-pill.green { background: #059669; }
+  .big-pill.amber { background: #d97706; }
+  .big-pill.purple { background: #7c3aed; }
+  .formula {
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 12px;
+    color: #fde047;
+  }
+  .code-chip {
+    font-family: "Consolas", monospace;
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .punchline {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(16,185,129,0.22), rgba(56,189,248,0.22));
+    border: 1px solid #34d399;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ecfdf5;
+    text-align: center;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .arrow { font-size: 20px; color: #38bdf8; font-weight: 900; }
+
+  /* Subtitle Bar */
+  .subtitle-bar {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 14px;
+    background: rgba(2, 6, 23, 0.88);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: #fef08a;
+    text-align: center;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Progress & Controls */
+  .progress-track {
+    height: 6px;
+    background: #334155;
+    cursor: pointer;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #34d399);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #0f172a;
+  }
+  .btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  button:hover { background: #334155; border-color: #38bdf8; }
+  button.primary {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+    min-width: 110px;
+  }
+  button.primary:hover { background: #0369a1; }
+  button.active-toggle {
+    background: #065f46;
+    border-color: #34d399;
+    color: #ecfdf5;
+  }
+  .scene-dots {
+    display: flex;
+    gap: 6px;
+    padding: 0 20px 12px 20px;
+    background: #0f172a;
+    flex-wrap: wrap;
+  }
+  .dot-btn {
+    flex: 1;
+    min-width: 90px;
+    font-size: 11.5px;
+    padding: 5px 6px;
+    text-align: center;
+    background: #1e293b;
+    color: #94a3b8;
+    border-color: #334155;
+  }
+  .dot-btn.current {
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
+    border-color: #38bdf8;
+  }
+  .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #94a3b8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="player-shell">
+  <div class="top-bar">
+    <div><strong>프랑스어학의 이해 기말고사</strong> · 구조주의 관점의 음운론과 형태론 (3분 핵심 강의)</div>
+    <div class="scene-counter" id="sceneCounter">1 / 8</div>
+  </div>
+
+  <div class="stage">
+    <div class="scene-badge" id="sceneBadge"></div>
+    <div class="scene-title" id="sceneTitle"></div>
+    <div class="scene-body" id="sceneBody"></div>
+    <div class="subtitle-bar" id="subtitleBar">▶ 재생 버튼을 누르면 한국어 음성 설명과 함께 영상이 시작됩니다!</div>
+  </div>
+
+  <div class="progress-track" id="progressTrack">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="controls">
+    <div class="btn-group">
+      <button id="prevBtn">⏮ 이전</button>
+      <button id="playBtn" class="primary">▶ 재생</button>
+      <button id="nextBtn">⏭ 다음</button>
+    </div>
+    <div class="btn-group">
+      <button id="speedBtn">배속: 1.0x</button>
+      <button id="muteBtn" class="active-toggle">🔊 음성 ON</button>
+      <button id="loopBtn">🔁 장면 반복 OFF</button>
+    </div>
+  </div>
+
+  <div class="scene-dots" id="sceneDots"></div>
+</div>
+
+<div class="hint">단축키: Space (재생/일시정지) · ← / → (이전/다음 장면) · 음성이 안 나오면 크롬 또는 엣지 브라우저로 열어주세요.</div>
+
+<script>
+const SCENES = [
+  {
+    short: "1. 서론",
+    badge: "SCENE 1 · 서론 (1문단)",
+    title: "언어학은 문법이 아니라 ‘과학’이다!",
+    html: `
+      <div class="grid-2">
+        <div class="card rose">
+          <h3>❌ 규범 문법 (언어학 아님!)</h3>
+          <p>"이 말이 맞다, 틀리다", "이 표현이 더 좋다"처럼<br><strong>주관적으로 평가</strong>하는 것.</p>
+        </div>
+        <div class="card green">
+          <h3>⭕ 언어학 = 과학 (소쉬르)</h3>
+          <p>언어 현상을 <strong>객관적·체계적</strong>으로 연구!<br>소쉬르가 옛날 비교문법을 비판하며 <strong>구조주의 언어학</strong>을 열었다.</p>
+        </div>
+      </div>
+      <div class="formula">시험 문제: 구조주의 언어학의 관점에서 ‘음운론’과 ‘형태론’에 대해 논하라.</div>
+    `,
+    lines: [
+      "안녕하세요! 내일 프랑스어학의 이해 기말고사, 3분 만에 완벽히 이해해 봅시다.",
+      "첫 번째 핵심! 언어학은 말이 맞는지 틀린지 따지는 문법이 아니라, 언어를 객관적으로 연구하는 과학입니다.",
+      "소쉬르가 옛날 비교문법의 한계를 비판하면서 근대 언어학을 만들었고, 여기서 구조주의 언어학이 시작되었습니다."
+    ]
+  },
+  {
+    short: "2. 랑그·공시",
+    badge: "SCENE 2 · 구조주의 ① (2문단 앞부분)",
+    title: "소쉬르의 선택: ‘랑그’ + ‘공시적 관점’",
+    html: `
+      <div class="grid-3">
+        <div class="card">
+          <h3>랑가주 (Langage)</h3>
+          <p>인간이 하는 <strong>언어활동 전체</strong> (너무 넓음)</p>
+        </div>
+        <div class="card">
+          <h3>파롤 (Parole)</h3>
+          <p>개인이 지금 입으로 내뱉는 <strong>구체적인 말</strong> (제각각)</p>
+        </div>
+        <div class="card blue">
+          <h3>★ 랑그 (Langue)</h3>
+          <p>사람들이 공통으로 머릿속에 가진 <strong>언어 규칙·체계</strong> (연구 대상!)</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <h3>통시적 관점 (역사)</h3>
+          <p>옛날 → 중세 → 현대까지 시간의 변화 추적</p>
+        </div>
+        <div class="card green">
+          <h3>★ 공시적 관점 (지금 이 시점!)</h3>
+          <p>역사 말고, <strong>특정 시점의 언어 체계</strong>를 딱 잘라서 연구!</p>
+        </div>
+      </div>
+    `,
+    lines: [
+      "그럼 구조주의 언어학은 무엇을 연구할까요? 소쉬르는 언어활동 전체인 랑가주와 개인의 말인 파롤에서, 사람들이 공통으로 머릿속에 가진 규칙인 랑그를 연구 대상으로 삼았습니다.",
+      "또 언어가 역사적으로 어떻게 변했는지 보는 통시적 관점이 아니라, 지금 이 시점에 언어가 어떻게 돌아가는지 보는 공시적 관점에서 랑그를 연구했습니다."
+    ]
+  },
+  {
+    short: "3. 체계·모듈",
+    badge: "SCENE 3 · 구조주의 ② (2문단 뒷부분)",
+    title: "랑그 = 구성요소 + 규칙, 그리고 모듈!",
+    html: `
+      <div class="grid-2">
+        <div class="card amber">
+          <h3>♟️ 장기 게임 비유 (체계·가치)</h3>
+          <ul>
+            <li>말이 나무든 플라스틱이든 상관없다!</li>
+            <li>중요한 건 <strong>구성요소(말) + 규칙</strong>!</li>
+            <li>언어기호도 소리(시니피앙)와 개념(시니피에)의 <strong>자의적</strong> 약속이며, 다른 단어와의 차이 속에서 <strong>가치(valeur)</strong>를 갖는다.</li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <h3>💻 컴퓨터 부품 비유 (모듈·인터페이스)</h3>
+          <p>컴퓨터가 모니터·마우스·본체(<strong>모듈</strong>)로 나뉘어 서로 연결(<strong>인터페이스</strong>)돼 돌아가듯,</p>
+          <div class="flow-row">
+            <span class="big-pill">음운론 모듈</span>
+            <span class="arrow">⇄</span>
+            <span class="big-pill green">형태론 모듈</span>
+          </div>
+          <p style="text-align:center;">각자 제 역할을 하면서 협력한다!</p>
+        </div>
+      </div>
+    `,
+    lines: [
+      "랑그는 구성요소와 그것을 움직이는 규칙으로 이루어져 있습니다. 장기 게임에서 말의 재료가 나무인지 플라스틱인지가 아니라, 움직임 규칙과 서로의 관계가 중요한 것과 같습니다.",
+      "언어기호도 소리와 뜻이 우연히 약속된 자의적 결합이며, 다른 단어들과의 차이 속에서 자기만의 가치를 갖습니다.",
+      "그리고 랑그는 컴퓨터 부품처럼 각자 맡은 일을 하면서 인터페이스로 서로 협력하는 여러 모듈로 이루어져 있는데, 음운론과 형태론이 바로 그 핵심 모듈입니다."
+    ]
+  },
+  {
+    short: "4. 음운론 ①",
+    badge: "SCENE 4 · 음운론 ① (3문단 앞부분)",
+    title: "문자 ≠ 언어! 그리고 음성학 vs 음운론",
+    html: `
+      <div class="card amber" style="margin-bottom:14px;">
+        <h3>🍎 사과(언어) vs 바구니(문자)</h3>
+        <p>언어의 본질은 글자(문자)가 아니라 귀로 듣는 <strong>소리</strong>! 문자는 소리를 담아두는 그릇일 뿐이므로, 언어학에서는 알파벳 대신 <strong>국제발음기호(IPA)</strong>를 사용한다.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>🌊 음성학 (Phonétique)</h3>
+          <p><strong>입 밖</strong>으로 실제로 나온 물리적 음파, 발음기관의 움직임 연구 (현실 공간)</p>
+        </div>
+        <div class="card blue">
+          <h3>📐 음운론 (Phonologie) ★</h3>
+          <p><strong>머릿속(랑그)</strong>에 들어 있는 소리의 기초 설계도와 결합 규칙 연구 (정신 공간)</p>
+        </div>
+      </div>
+    `,
+    lines: [
+      "이제 첫 번째 모듈, 음운론입니다. 언어의 본질은 눈으로 보는 글자가 아니라 귀로 듣는 소리입니다. 문자는 소리를 담는 그릇일 뿐이라서, 알파벳 대신 국제발음기호 아이피에이를 씁니다.",
+      "소리를 연구하는 분야는 둘로 나뉩니다. 음성학은 입 밖으로 실제로 나온 물리적 음파와 발음 과정을 연구하고, 음운론은 머릿속 랑그에 들어 있는 소리의 설계도와 규칙을 연구합니다."
+    ]
+  },
+  {
+    short: "5. 음운론 ②",
+    badge: "SCENE 5 · 음운론 ② (3문단 뒷부분)",
+    title: "음소 + 운소, 그리고 “소리만 있으면 음악!”",
+    html: `
+      <div class="grid-2">
+        <div class="card blue">
+          <h3>1) 음소 (Phonème) — 약 36개</h3>
+          <p>자음·모음. 낱개엔 뜻이 없지만 바뀌면 단어 뜻이 달라지는 최소 소리 단위!</p>
+          <p style="margin-top:8px;">예: <span class="code-chip">Tu es malade.</span> (문자)<br>→ <span class="code-chip">/ty e malad/</span> (자음 4 + 모음 4 = <strong>8음소 → 음절</strong>)</p>
+        </div>
+        <div class="card purple" style="border-color:#a78bfa; background:rgba(139,92,246,0.12);">
+          <h3>2) 운소 (Prosodème) — 3가지</h3>
+          <p><strong>장단(길이) · 억양(높낮이) · 강세(세기)</strong><br>(프랑스어에는 성조 없음!)</p>
+          <p style="margin-top:8px;">👉 발음 단위 <strong>맨 마지막 음절에 강세</strong> + 억양이 붙어야 자연스러운 프랑스어!</p>
+        </div>
+      </div>
+      <div class="punchline">🎵 하지만 음운론 단계에는 아직 ‘뜻’이 없다 → 소리만 있으면 언어가 아니라 그냥 음악!</div>
+    `,
+    lines: [
+      "구조주의 음운론의 구성요소는 음소와 운소입니다. 음소는 자음과 모음, 프랑스어 기준 약 서른여섯 개로, 하나하나엔 뜻이 없지만 소리가 바뀌면 단어의 뜻이 달라지게 만드는 최소 소리 단위입니다.",
+      "예를 들어 투 에 말라드라는 문자를 발음기호로 적으면 자음 네 개와 모음 네 개, 총 여덟 개의 음소가 규칙에 따라 음절을 이룹니다.",
+      "여기에 길이인 장단, 높낮이인 억양, 세기인 강세 같은 운소가 더해져, 마지막 음절에 강세가 놓이고 억양이 붙으면 자연스러운 프랑스어 소리가 됩니다.",
+      "하지만 음운론 단계에는 아직 뜻이 없기 때문에, 소리만 있으면 언어가 아니라 그냥 음악일 뿐입니다."
+    ]
+  },
+  {
+    short: "6. 형태론 ①",
+    badge: "SCENE 6 · 형태론 ① (4문단 앞부분)",
+    title: "드디어 음악에서 언어로! ‘형태소’의 탄생",
+    html: `
+      <div class="flow-row">
+        <span class="big-pill">유한한 소리 (36음소+3운소)</span>
+        <span class="arrow">→ 조합 →</span>
+        <span class="big-pill green">최초로 ‘뜻’ 탄생 = 형태소!</span>
+        <span class="arrow">→</span>
+        <span class="big-pill amber">무한한 어휘 (경제성·창조성)</span>
+      </div>
+      <div class="card green" style="margin-top:10px;">
+        <h3>✨ 예시: <span class="code-chip">défaire</span> (풀다)</h3>
+        <p><span class="code-chip">dé-</span> (반대 · 접두사) + <span class="code-chip">faire</span> (하다/묶다 · 어간) → 소리에 뜻이 붙는 순간, 음악이 <strong>언어</strong>가 된다!</p>
+      </div>
+      <div class="formula" style="font-size:14.5px; color:#e2e8f0;">
+        형태소의 종류: <strong>어근</strong>(뿌리) · <strong>어간(radical)</strong>(중심 줄기) · <strong>어미</strong>(끝부분) · <strong>접사</strong>(접두사·접미사)
+      </div>
+    `,
+    lines: [
+      "이제 두 번째 모듈, 형태론입니다! 적은 수의 음소와 운소가 서로 뭉쳐서 처음으로 뜻을 갖게 되는 순간, 소리는 음악에서 진짜 언어가 됩니다.",
+      "이처럼 적은 재료로 끝없이 많은 뜻을 만들어내는 것이 인간 언어의 경제성과 창조성입니다.",
+      "형태론은 처음으로 소리와 뜻이 합쳐진 가장 작은 단위인 형태소를 재료로 삼아, 단어가 만들어지는 규칙을 연구합니다.",
+      "형태소에는 말의 뿌리인 어근, 단어의 중심이 되는 어간, 끝부분인 어미, 그리고 어간 앞뒤에 붙는 접두사와 접미사가 있습니다."
+    ]
+  },
+  {
+    short: "7. 형태론 ②",
+    badge: "SCENE 7 · 형태론 ② (4문단 뒷부분)",
+    title: "단어 만들기 양대 규칙: ‘파생’ vs ‘합성’",
+    html: `
+      <div class="grid-2">
+        <div class="card green">
+          <h3>① 파생 (Dérivation) = 어간 + 접사</h3>
+          <ul>
+            <li>접두사: <span class="code-chip">dé-</span> + <span class="code-chip">faire</span> → <strong>défaire</strong> (풀다)</li>
+            <li>접미사: <span class="code-chip">juste</span> + <span class="code-chip">-ment</span> → <strong>justement</strong></li>
+          </ul>
+        </div>
+        <div class="card blue">
+          <h3>② 합성 (Composition) = 어간 + 어간</h3>
+          <ul>
+            <li>형용사+형용사: <strong>aigre-doux</strong> (새콤달콤한)</li>
+            <li>명사+전치사+명사: <strong>pomme de terre</strong> (감자)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="punchline">📚 결과: 수많은 단어가 모여 ‘어휘집(lexique)’ 완성 → 새 단어 과학적 ‘예측’ &amp; 접사의 ‘생산성’ 계산 가능!</div>
+    `,
+    lines: [
+      "구조주의 형태론에서 단어를 만드는 대표적인 규칙은 파생과 합성 두 가지입니다.",
+      "첫째, 파생은 중심 어간에 접두사나 접미사를 붙여 새 단어를 만드는 방법입니다. 어간 페르 앞에 반대 뜻의 데를 붙여 데페르가 되고, 형용사 쥐스트 뒤에 멍을 붙여 쥐스트멍이 만들어집니다.",
+      "둘째, 합성은 접사 없이 어간 두 개 이상을 그냥 나란히 붙여 새 단어를 만드는 방법입니다. 새콤달콤한 뜻의 에그르 두, 그리고 감자를 뜻하는 폼 드 테르가 대표적입니다.",
+      "이렇게 간단한 규칙으로 어휘집이 만들어지며, 앞으로 생길 새 단어도 과학적으로 예측할 수 있고 어떤 접사가 단어를 얼마나 많이 만드는지 생산성도 계산할 수 있습니다."
+    ]
+  },
+  {
+    short: "8. 최종정리",
+    badge: "SCENE 8 · 결론 및 10초 최종 복습 (5문단)",
+    title: "이 흐름만 기억하면 원고지 7장 완성!",
+    html: `
+      <div class="card blue" style="margin-bottom:12px;">
+        <h3>🗺️ 5문단 머릿속 지도</h3>
+        <ul>
+          <li><strong>1문단(서론):</strong> 문법 X → <strong>과학</strong> (소쉬르 · 구조주의)</li>
+          <li><strong>2문단(구조주의):</strong> <strong>랑그</strong>(공시적) = <strong>구성요소+규칙</strong>(장기) / 자의성·가치 / <strong>모듈·인터페이스</strong></li>
+          <li><strong>3문단(음운론):</strong> 문자 X → <strong>소리</strong>(IPA) / 음성학 vs 음운론 / <strong>음소+운소</strong> / 뜻 없음 = <strong>음악</strong></li>
+          <li><strong>4문단(형태론):</strong> <strong>음악→언어</strong> / <strong>형태소</strong> / <strong>파생</strong>(défaire, justement) + <strong>합성</strong>(aigre-doux, pomme de terre) / 예측·생산성</li>
+          <li><strong>5문단(결론):</strong> 음운론(소리) + 형태론(뜻·단어)의 <strong>인터페이스</strong> → 현대 언어학의 기초!</li>
+        </ul>
+      </div>
+      <div class="punchline">🎉 수고하셨습니다! 내일 11시 시험, 자신 있게 쓰고 A+ 받으세요!</div>
+    `,
+    lines: [
+      "마지막 결론 정리입니다! 구조주의 언어학은 언어를 구성요소와 규칙이 체계적으로 돌아가는 과학으로 보았습니다.",
+      "이 관점에서 음운론은 뜻이 생기기 전의 소리 재료인 음소·운소와 규칙을 밝히고, 형태론은 처음으로 뜻이 생기는 형태소와 파생·합성 규칙을 통해 단어가 만들어지는 원리를 설명합니다.",
+      "이처럼 음운론과 형태론은 독립된 모듈이면서도 인터페이스로 긴밀하게 연결되어 현대 언어학의 기초가 되었습니다. 내일 시험 화이팅입니다!"
+    ]
+  }
+];
+
+let currentScene = 0;
+let currentLine = 0;
+let isPlaying = false;
+let isMuted = false;
+let isLoopScene = false;
+let speeds = [0.9, 1.0, 1.2, 1.4];
+let speedIdx = 1;
+let fallbackTimer = null;
+let speakStartTimer = null;
+let watchdogTimer = null;
+let playSessionId = 0;
+window._activeUtterance = null;
+
+const elBadge = document.getElementById("sceneBadge");
+const elTitle = document.getElementById("sceneTitle");
+const elBody = document.getElementById("sceneBody");
+const elSub = document.getElementById("subtitleBar");
+const elCounter = document.getElementById("sceneCounter");
+const elProgress = document.getElementById("progressFill");
+const elPlayBtn = document.getElementById("playBtn");
+const elSpeedBtn = document.getElementById("speedBtn");
+const elMuteBtn = document.getElementById("muteBtn");
+const elLoopBtn = document.getElementById("loopBtn");
+const elDots = document.getElementById("sceneDots");
+
+function buildDots() {
+  elDots.innerHTML = "";
+  SCENES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "dot-btn" + (i === currentScene ? " current" : "");
+    b.textContent = s.short;
+    b.onclick = () => { goToScene(i, isPlaying); };
+    elDots.appendChild(b);
+  });
+}
+
+function renderScene() {
+  const s = SCENES[currentScene];
+  elBadge.textContent = s.badge;
+  elTitle.textContent = s.title;
+  elBody.innerHTML = s.html;
+  elCounter.textContent = `${currentScene + 1} / ${SCENES.length}`;
+  elProgress.style.width = `${((currentScene + 1) / SCENES.length) * 100}%`;
+  elSub.textContent = s.lines[currentLine] || s.lines[0];
+  buildDots();
+}
+
+function stopSpeech() {
+  playSessionId++;
+  clearTimeout(fallbackTimer);
+  clearTimeout(speakStartTimer);
+  clearTimeout(watchdogTimer);
+  window._activeUtterance = null;
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+function speakCurrentLine() {
+  if (!isPlaying) return;
+  const s = SCENES[currentScene];
+  if (currentLine >= s.lines.length) {
+    if (isLoopScene) {
+      currentLine = 0;
+      speakCurrentLine();
+      return;
+    }
+    if (currentScene < SCENES.length - 1) {
+      currentScene++;
+      currentLine = 0;
+      renderScene();
+      speakCurrentLine();
+    } else {
+      isPlaying = false;
+      stopSpeech();
+      elPlayBtn.textContent = "▶ 다시 재생";
+    }
+    return;
+  }
+
+  const text = s.lines[currentLine];
+  elSub.textContent = text;
+  stopSpeech();
+  const mySession = playSessionId;
+  let advanced = false;
+
+  const advance = () => {
+    if (advanced || !isPlaying || mySession !== playSessionId) return;
+    advanced = true;
+    clearTimeout(fallbackTimer);
+    clearTimeout(watchdogTimer);
+    currentLine++;
+    speakCurrentLine();
+  };
+
+  const rate = speeds[speedIdx];
+  const readingMs = Math.max(2600, Math.round((text.length * 85) / rate));
+
+  if (isMuted || !("speechSynthesis" in window)) {
+    fallbackTimer = setTimeout(advance, readingMs);
+    return;
+  }
+
+  // Chrome/Edge 버그 방지: cancel() 직후 짧은 지연 뒤 speak() 호출 + 전역 참조 유지 + 안전 타이머
+  speakStartTimer = setTimeout(() => {
+    if (!isPlaying || mySession !== playSessionId) return;
+
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ko-KR";
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const koVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("ko"));
+      if (koVoice) utter.voice = koVoice;
+
+      window._activeUtterance = utter;
+
+      let speechStarted = false;
+      utter.onstart = () => { speechStarted = true; };
+      utter.onend = () => {
+        if (mySession !== playSessionId) return;
+        fallbackTimer = setTimeout(advance, 350);
+      };
+      utter.onerror = () => {
+        if (mySession !== playSessionId) return;
+        fallbackTimer = setTimeout(advance, readingMs);
+      };
+
+      window.speechSynthesis.speak(utter);
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+
+      // 음성이 1.5초 안에 시작 안 되면(브라우저 TTS 차단/오류) 자막 타이머로 자동 진행
+      setTimeout(() => {
+        if (!speechStarted && isPlaying && mySession === playSessionId && !advanced) {
+          fallbackTimer = setTimeout(advance, readingMs);
+        }
+      }, 1500);
+
+      // 최장 안전 타이머(음성 onend 누락 시에도 절대 멈추지 않게 보장)
+      watchdogTimer = setTimeout(advance, Math.max(6000, readingMs * 2));
+    } catch (e) {
+      fallbackTimer = setTimeout(advance, readingMs);
+    }
+  }, 90);
+}
+
+function togglePlay() {
+  if (isPlaying) {
+    isPlaying = false;
+    stopSpeech();
+    elPlayBtn.textContent = "▶ 재생";
+  } else {
+    if (currentScene === SCENES.length - 1 && currentLine >= SCENES[currentScene].lines.length) {
+      currentScene = 0;
+      currentLine = 0;
+      renderScene();
+    }
+    isPlaying = true;
+    elPlayBtn.textContent = "⏸ 일시정지";
+    speakCurrentLine();
+  }
+}
+
+function goToScene(idx, autoPlay) {
+  stopSpeech();
+  currentScene = Math.max(0, Math.min(SCENES.length - 1, idx));
+  currentLine = 0;
+  renderScene();
+  if (autoPlay) {
+    isPlaying = true;
+    elPlayBtn.textContent = "⏸ 일시정지";
+    speakCurrentLine();
+  }
+}
+
+elPlayBtn.onclick = togglePlay;
+document.getElementById("prevBtn").onclick = () => goToScene(currentScene - 1, isPlaying);
+document.getElementById("nextBtn").onclick = () => goToScene(currentScene + 1, isPlaying);
+
+elSpeedBtn.onclick = () => {
+  speedIdx = (speedIdx + 1) % speeds.length;
+  elSpeedBtn.textContent = `배속: ${speeds[speedIdx].toFixed(1)}x`;
+  if (isPlaying) { stopSpeech(); speakCurrentLine(); }
+};
+
+elMuteBtn.onclick = () => {
+  isMuted = !isMuted;
+  elMuteBtn.textContent = isMuted ? "🔇 음성 OFF" : "🔊 음성 ON";
+  elMuteBtn.className = isMuted ? "" : "active-toggle";
+  if (isPlaying) { stopSpeech(); speakCurrentLine(); }
+};
+
+elLoopBtn.onclick = () => {
+  isLoopScene = !isLoopScene;
+  elLoopBtn.textContent = isLoopScene ? "🔁 장면 반복 ON" : "🔁 장면 반복 OFF";
+  elLoopBtn.className = isLoopScene ? "active-toggle" : "";
+};
+
+document.getElementById("progressTrack").onclick = (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const ratio = (e.clientX - rect.left) / rect.width;
+  const idx = Math.floor(ratio * SCENES.length);
+  goToScene(idx, isPlaying);
+};
+
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+  else if (e.code === "ArrowRight") { goToScene(currentScene + 1, isPlaying); }
+  else if (e.code === "ArrowLeft") { goToScene(currentScene - 1, isPlaying); }
+});
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => {};
+}
+
+renderScene();
+</script>
+</body>
+</html>
